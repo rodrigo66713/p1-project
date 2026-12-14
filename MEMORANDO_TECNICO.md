@@ -33,3 +33,44 @@ As mensagens podem conter:
 - documentos;
 - informações relacionadas à vida acadêmica dos estudantes.
 - A direção da instituição solicitou uma análise técnica antes de autorizar qualquer desenvolvimento.
+
+## Rascunho de solução atual
+
+Um formulário estruturado no seguinte modelo:
+
+- Assunto;
+- Mensagem;
+- Anexos (se necessários).
+
+O tópico **Assunto** englobaria uma lista de opções, com os assuntos mais abordados para atendimento.
+
+### Benefícios
+
+- **Classificar mensagens por assunto**
+
+A própria classificação já seria indicada pelo usuário. Além disso, a opção estaria associada aà um assunto geral. Desse modo, seria possível saber sobre o que a mensagem se trata.
+
+Na seção **Assuntos**, seria possível, ainda, selecionar uma opção *Outro* para abordar assuntos que não estão claramente inseridos dentro dos tópicos acima. Nesse caso, o aluno inseriria manualmente o assunto que seria tratado na mensagem, e ela seria enviada para o atendimento humano, para que eles possam identificar e .
+
+- **Identificar a prioridade da solicitação**
+
+Dentro das opções de assunto, já estariam acossiadas os seus *Níveis de Prioridade* para cada tipo de assunto. Por exemplo, a opção "Dúvidas sobre calendário acadêmico" possui um nível de prioridade associado a ele, sendo ele menos urgente que "Problemas no pagamento".
+
+Cada opção recebe uma classificação, baseada na escala de urgência GUT (Gravidade, Urgência e Tendência).
+
+No caso da seleção ser *Outro*, a classificação seria atribuída pelo próprio atendimento.
+
+- **Encaminhar a mensagem ao setor responsável**
+
+As opções, ainda, estariam associadas a um setor específico. Por exemplo, a opção "Problemas no pagamento" estaria asssociado ao setor financeiro.
+
+No caso da seleção ser *Outro*, a classificação seria atribuída pelo próprio atendimento.
+
+- **Algoritmo de Resolução**
+
+As opções também estariam associadas à funcionalidades. E cada uma dessas funcionalidades está classificado quanto ao sistema de resolução de problemas da seguinte forma:
+
+1. Uso Integral de IA;
+2. Uso como apoio de IA;
+3. Algoritmos Determinísticos;
+4. Revisão unicamente Humana.
