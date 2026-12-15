@@ -74,3 +74,13 @@ As opções também estariam associadas às funcionalidades. E cada uma dessas f
 2. Uso como apoio de IA;
 3. Algoritmos Determinísticos;
 4. Revisão unicamente Humana.
+
+## Funcionalidades
+
+| Funcionalidade | Descrição da Funcionalidade | Descrição da Solução | Algoritmo de Resolução | Setor Relacionado |
+| --- | --- | --- | --- | --- |
+| **Classificar mensagens por assunto** | Classifica o assunto das mensagens enviadas pelo usuário | No formulário é selecionada a opção *Assunto* pelo usuário. | Algoritmo Determinístico | Não atribuído |
+| **Identificar a prioridade da solicitação** | Atribui *níveis de prioridade* às mensagens enviadas pelo usuário | Algoritmo Determinístico | Para cada opção em *Assunto*, existe um atributo *Nível de urgência*. | Não atribuído |
+| **Envio de respostas automáticas** | Responde automaticamente mensagens de complexidade baixa e respostas simples | Algoritmo Determinístico | Através de sistemas de **chatbot automático** simples. | Atendimento |
+| **Produzir rascunhos de respostas** | Escreve automaticamente um rascunho de resposta para a mensagem enviada pelo usuário | Uso Integral de IA | Quando o escopo do **chatbot automático** não cobrir a mensagem enviada, o sistema repassa para uma **LLM** para que ela possa gerar uma resposta automática dentro de um escopo mais abrangente. | Atendimento |
+| **Encaminhar mensagem ao setor** | Envia a mensagem para o setor mais adequado para a resolução do problema. | Uso como apoio de IA | Para cada opção em *Assunto*, é atribuído um setor responsável pela solicitação. O sistema encaminha para o atendimento revisar e fazer o repasse quando o escopo de resolução da **LLM** no atendimento é ultrapassado | Atendimento |
