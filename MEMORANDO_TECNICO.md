@@ -87,3 +87,20 @@ As opções também estariam associadas às funcionalidades. E cada uma dessas f
 | 6 | **Apoio em revisão de nota** | Estrutura o pedido de revisão repassado pelo atendimento, e repassa para revisão por um ser humano. | Uso como apoio de IA | A **LLM** é instruída a receber a mensagem do aluno, e estruturá-la em blocos para que o setor revise com mais clareza o pedido. | Coordenação |
 | 7 | **Revisão de Documentos para a Concessão de Benefícios** | Revisa a documentação com IA e repassa a revisão para o setor de Assistência Estudantil. | Uso como apoio de IA | A **LLM** recebe os docmentos devidamente anonimizados, faz uma análise dos requisitos fundamentais, e repassa ela para a revisão do setor. | Assistência Estudantil |
 | 8 | **Aplicação de Medidas Acadêmicas** | Revisa medidas disciplinares e acadêmicas aplicadas aos alunos da instituição. | Revisão unicamente Humana | A mensagem é repassada para o setor de coordenação, que revisará o pedido e tomará as medidas acadêmicas cabíveis para cada situação. | Coordenação |
+
+## Desenvolvimento
+
+### Prompt Protótipo
+
+Para o desenvolvimento do protótipo teste, utilizaremos a Funcionalidade nº 4: *Produzir rascunhos de respostas*.
+
+Essa tarefa foi escolhida pois, além de ser resolvido completamente através de **LLMs**, é possível testar o contexto, definir escopo de atuação, capacidades e limitações. Desse modo, é possível definir um prompt completo e estruturado em uma tarefa que atuará em uma tarefa de baixo risco.
+
+- **Prompt Protótipo:**
+
+- *Contexto:*
+- *Tarefa:*
+- *Restrições:*
+- *Formato de resposta:*
+- *Mdoelos de respostas esperadas:*
+- *Modelos de respostas não esperadas:*
