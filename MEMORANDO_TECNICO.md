@@ -77,9 +77,9 @@ As opções também estariam associadas às funcionalidades. E cada uma dessas f
 
 ## Funcionalidades
 
-| Nº | Funcionalidade | Descrição da Funcionalidade | Descrição da Solução | Algoritmo de Resolução | Setor Relacionado |
+| Nº | Funcionalidade | Descrição da Funcionalidade | Algoritmo de Resolução | Descrição da Solução | Setor Relacionado |
 | --- | --- | --- | --- | --- | --- |
-| 1 | **Classificar mensagens por assunto** | Classifica o assunto das mensagens enviadas pelo usuário | No formulário é selecionada a opção *Assunto* pelo usuário. | Algoritmo Determinístico | Não atribuído |
+| 1 | **Classificar mensagens por assunto** | Classifica o assunto das mensagens enviadas pelo usuário | Algoritmo Determinístico | No formulário é selecionada a opção *Assunto* pelo usuário. | Não atribuído |
 | 2 | **Identificar a prioridade da solicitação** | Atribui *níveis de prioridade* às mensagens enviadas pelo usuário | Algoritmo Determinístico | Para cada opção em *Assunto*, existe um atributo *Nível de urgência*. | Não atribuído |
 | 3 | **Envio de respostas automáticas** | Responde automaticamente mensagens de complexidade baixa e respostas simples | Algoritmo Determinístico | Através de sistemas de **chatbot automático** simples. | Atendimento |
 | 4 | **Produzir rascunhos de respostas** | Escreve automaticamente um rascunho de resposta para a mensagem enviada pelo usuário | Uso Integral de IA | Quando o escopo do **chatbot automático** não cobrir a mensagem enviada, o sistema repassa para uma **LLM** para que ela possa gerar uma resposta automática dentro de um escopo mais abrangente. | Atendimento |
@@ -92,15 +92,15 @@ As opções também estariam associadas às funcionalidades. E cada uma dessas f
 
 ### Prompt Protótipo
 
-Para o desenvolvimento do protótipo teste, utilizaremos a Funcionalidade nº 4: *Produzir rascunhos de respostas*.
+Para o desenvolvimento do protótipo teste, utilizaremos a **Funcionalidade nº 4: *Produzir rascunhos de respostas***.
 
 Essa tarefa foi escolhida pois, além de ser resolvido completamente através de **LLMs**, é possível testar o contexto, definir escopo de atuação, capacidades e limitações. Desse modo, é possível definir um prompt completo e estruturado em uma tarefa que atuará em uma tarefa de baixo risco.
 
 - **Prompt Protótipo:**
 
-- *Contexto:*
-- *Tarefa:*
-- *Restrições:*
-- *Formato de resposta:*
-- *Mdoelos de respostas esperadas:*
-- *Modelos de respostas não esperadas:*
+  - *Contexto:*
+  - *Tarefa:*
+  - *Restrições:*
+  - *Formato de resposta:*
+  - *Mdoelos de respostas esperadas:*
+  - *Modelos de respostas não esperadas:*
