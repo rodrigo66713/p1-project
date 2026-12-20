@@ -187,3 +187,10 @@ Essa tarefa foi escolhida pois, além de ser resolvido completamente através de
       Agradecemos a compreensão!",
     }
     ```
+
+## Uso de Inteligência Artificial
+
+- **Criação do Guia Acadêmico 2027:** Utilizado para elaborar um material de referência com informações consistentes, servindo como base de consulta para a LLM durante a geração das respostas.
+- **Auxílio na Engenharia de Prompt:** Utilizado como apoio na elaboração, estruturação e aprimoramento das instruções fornecidas à LLM, especialmente na definição do modelo de resposta.
+- **Elaboração dos Modelos de Respostas Esperadas:** Utilizado como auxiliar na construção e redação dos valores atribuídos à tupla `resposta`, garantindo maior clareza e padronização dos exemplos utilizados na seção.
+- **Revisão da Documentação:** Utilizado para identificar e corrigir erros gramaticais e de digitação, além de auxiliar na elaboração, estruturação e aprimoramento dos textos da documentação.
