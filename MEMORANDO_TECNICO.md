@@ -77,16 +77,16 @@ As opções também estariam associadas às funcionalidades. E cada uma dessas f
 
 ## Funcionalidades
 
-| Nº | Funcionalidade | Descrição da Funcionalidade | Algoritmo de Resolução | Descrição da Solução | Setor Relacionado |
-| --- | --- | --- | --- | --- | --- |
-| 1 | **Classificar mensagens por assunto** | Classifica o assunto das mensagens enviadas pelo usuário | Algoritmo Determinístico | No formulário é selecionada a opção *Assunto* pelo usuário. | Não atribuído |
-| 2 | **Identificar a prioridade da solicitação** | Atribui *níveis de prioridade* às mensagens enviadas pelo usuário | Algoritmo Determinístico | Para cada opção em *Assunto*, existe um atributo *Nível de urgência*. | Não atribuído |
-| 3 | **Envio de respostas automáticas** | Responde automaticamente mensagens de complexidade baixa e respostas simples | Algoritmo Determinístico | Através de sistemas de **chatbot automático** simples. | Atendimento |
-| 4 | **Envio de respostas automáticas com IA** | Escreve automaticamente um rascunho de resposta para a mensagem enviada pelo usuário | Uso Integral de IA | Quando o escopo do **chatbot automático** não cobrir a mensagem enviada, o sistema repassa para uma **LLM** para que ela possa gerar uma resposta automática dentro de um escopo mais abrangente. | Atendimento |
-| 5 | **Encaminhar mensagem ao setor** | Envia a mensagem para o setor mais adequado para a resolução do problema. | Uso como apoio de IA | Para cada opção em *Assunto*, é atribuído um setor responsável pela solicitação. O sistema encaminha para o atendimento revisar e fazer o repasse quando o escopo de resolução da **LLM** no atendimento é ultrapassado | Atendimento |
-| 6 | **Apoio em revisão de nota** | Estrutura o pedido de revisão repassado pelo atendimento, e repassa para revisão por um ser humano. | Uso como apoio de IA | A **LLM** é instruída a receber a mensagem do aluno, e estruturá-la em blocos para que o setor revise com mais clareza o pedido. | Coordenação |
-| 7 | **Revisão de Documentos para a Concessão de Benefícios** | Revisa a documentação com IA e repassa a revisão para o setor de Assistência Estudantil. | Uso como apoio de IA | A **LLM** recebe os docmentos devidamente anonimizados, faz uma análise dos requisitos fundamentais, e repassa ela para a revisão do setor. | Assistência Estudantil |
-| 8 | **Aplicação de Medidas Acadêmicas** | Revisa medidas disciplinares e acadêmicas aplicadas aos alunos da instituição. | Revisão unicamente Humana | A mensagem é repassada para o setor de coordenação, que revisará o pedido e tomará as medidas acadêmicas cabíveis para cada situação. | Coordenação |
+| Nº | Funcionalidade | Descrição da Funcionalidade | Algoritmo de Resolução | Descrição da Solução |
+| --- | --- | --- | --- | --- |
+| 1 | **Classificar mensagens por assunto** | Classifica o assunto das mensagens enviadas pelo usuário | Algoritmo Determinístico | No formulário é selecionada a opção *Assunto* pelo usuário. |
+| 2 | **Identificar a prioridade da solicitação** | Atribui *níveis de prioridade* às mensagens enviadas pelo usuário | Algoritmo Determinístico | Para cada opção em *Assunto*, existe um atributo *Nível de urgência*. |
+| 3 | **Envio de respostas automáticas** | Responde automaticamente mensagens de complexidade baixa e respostas simples | Algoritmo Determinístico | Através de sistemas de **chatbot automático** simples. |
+| 4 | **Envio de respostas automáticas com IA** | Escreve automaticamente um rascunho de resposta para a mensagem enviada pelo usuário | Uso Integral de IA | Quando o escopo do **chatbot automático** não cobrir a mensagem enviada, o sistema repassa para uma **LLM** para que ela possa gerar uma resposta automática dentro de um escopo mais abrangente. |
+| 5 | **Encaminhar mensagem ao setor** | Envia a mensagem para o setor mais adequado para a resolução do problema. | Uso como apoio de IA | Para cada opção em *Assunto*, é atribuído um setor responsável pela solicitação. O sistema encaminha para o atendimento revisar e fazer o repasse quando o escopo de resolução da **LLM** no atendimento é ultrapassado |
+| 6 | **Apoio em revisão de nota** | Estrutura o pedido de revisão repassado pelo atendimento, e repassa para revisão por um ser humano. | Uso como apoio de IA | A **LLM** é instruída a receber a mensagem do aluno, e estruturá-la em blocos para que o setor revise com mais clareza o pedido. |
+| 7 | **Revisão de Documentos para a Concessão de Benefícios** | Revisa a documentação com IA e repassa a revisão para o setor de Assistência Estudantil. | Uso como apoio de IA | A **LLM** recebe os docmentos devidamente anonimizados, faz uma análise dos requisitos fundamentais, e repassa ela para a revisão do setor. |
+| 8 | **Aplicação de Medidas Acadêmicas** | Revisa medidas disciplinares e acadêmicas aplicadas aos alunos da instituição. | Revisão unicamente Humana | A mensagem é repassada para o setor de coordenação, que revisará o pedido e tomará as medidas acadêmicas cabíveis para cada situação. |
 
 ## Desenvolvimento
 
