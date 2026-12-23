@@ -125,7 +125,7 @@ Para o caso de estar dentro do escopo, responda-os de maneira amigável e concis
     "setor": "Secretaria Geral | Central Financeira | Coordenação de curso | Corpo docente | Colegiado de Curso | Reitoria | Ouvidoria | Núcleo de Acessibilidade | TI",
     "urgencia": "GUT Alto | GUT Médio | GUT Baixo",
     "encaminhar": Boolean,
-    "resposta": "string",
+    "resposta": "string"
   }
   ```
 
@@ -139,17 +139,10 @@ Para o caso de estar dentro do escopo, responda-os de maneira amigável e concis
   ```json
   {
     "assunto": "Calendário Acadêmico",
-    "setor": "Secretaria Geral",
+    "setor": "Coordenação de Curso",
     "urgencia": "GUT Baixo",
     "encaminhar": false,
-    "resposta": """
-    Olá! Tudo bem?
-
-    A Coordenação de Curso está aberta nos seguintes horários:
-    - Segunda à sexta, das 14h às 21h.
-    
-    Você pode comparecer em um desses horários para conversar pessoalmente com o coordenador.
-      """,
+    "resposta": "Olá! Tudo bem? \nA Coordenação de Curso está aberta nos seguintes horários: \n- Segunda à sexta, das 14h às 21h. \nVocê pode comparecer em um desses horários para conversar pessoalmente com o coordenador."
   }
   ```
 
@@ -161,13 +154,7 @@ Para o caso de estar dentro do escopo, responda-os de maneira amigável e concis
     "setor": "Coordenação de Curso",
     "urgencia": "GUT Alto",
     "encaminhar": true,
-    "resposta": """
-    A sua resposta foi encaminhada à Coodenação de Curso. 
-      
-    A resposta para o seu requerimento estará disponível no Portal, e também será enviado no e-mail institucional.
-      
-    O prazo para revisão é de, no máximo, 5 dias úteis. 
-    """,
+    "resposta": "A sua resposta foi encaminhada à Coodenação de Curso. \nA resposta para o seu requerimento estará disponível no Portal, e também será enviado no e-mail institucional. \nO prazo para revisão é de, no máximo, 5 dias úteis."
   }
   ```
 
@@ -179,10 +166,7 @@ Para o caso de estar dentro do escopo, responda-os de maneira amigável e concis
     "setor": "Financeiro",
     "urgencia": "GUT Médio",
     "encaminhar": false,
-    "resposta": "
-    Olá! Por questões de segurança e confidencialidade, não podemos fornecer credenciais de acesso, como usuários e senhas. 
-      
-    Agradecemos a compreensão!",
+    "resposta": "Olá! Por questões de segurança e confidencialidade, não podemos fornecer credenciais de acesso, como usuários e senhas. \nAgradecemos a compreensão!"
   }
   ```
 
