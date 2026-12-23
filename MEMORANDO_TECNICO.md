@@ -62,7 +62,7 @@ No caso da seleção ser *Outro*, a classificação seria atribuída pelo própr
 
 - **Encaminhar a mensagem ao setor responsável**
 
-As opções, ainda, estariam associadas a um setor específico. Por exemplo, a opção "Problemas no pagamento" estaria asssociado ao setor financeiro.
+As opções, ainda, estariam associadas a um setor específico. Por exemplo, a opção "Problemas no pagamento" estaria associado ao setor financeiro.
 
 No caso da seleção ser *Outro*, o setor seria atribuído pelo próprio atendimento.
 
@@ -82,10 +82,10 @@ As opções também estariam associadas às funcionalidades. E cada uma dessas f
 | 1 | **Classificar mensagens por assunto** | Classifica o assunto das mensagens enviadas pelo usuário | Algoritmo Determinístico | No formulário é selecionada a opção *Assunto* pelo usuário. |
 | 2 | **Identificar a prioridade da solicitação** | Atribui *níveis de prioridade* às mensagens enviadas pelo usuário | Algoritmo Determinístico | Para cada opção em *Assunto*, existe um atributo *Nível de urgência*. |
 | 3 | **Envio de respostas automáticas** | Responde automaticamente mensagens de complexidade baixa e respostas simples | Algoritmo Determinístico | Através de sistemas de **chatbot automático** simples. |
-| 4 | **Envio de respostas automáticas com IA** | Escreve automaticamente um rascunho de resposta para a mensagem enviada pelo usuário | Uso Integral de IA | Quando o escopo do **chatbot automático** não cobrir a mensagem enviada, o sistema repassa para uma **LLM** para que ela possa gerar uma resposta automática dentro de um escopo mais abrangente. |
+| 4 | **Envio de respostas automáticas com IA** | Escreve automaticamente uma resposta para a mensagem enviada pelo usuário | Uso Integral de IA | Quando o escopo do **chatbot automático** não cobrir a mensagem enviada, o sistema repassa para uma **LLM** para que ela possa gerar uma resposta automática dentro de um escopo mais abrangente. |
 | 5 | **Encaminhar mensagem ao setor** | Envia a mensagem para o setor mais adequado para a resolução do problema. | Uso como apoio de IA | Para cada opção em *Assunto*, é atribuído um setor responsável pela solicitação. O sistema encaminha para o atendimento revisar e fazer o repasse quando o escopo de resolução da **LLM** no atendimento é ultrapassado |
 | 6 | **Apoio em revisão de nota** | Estrutura o pedido de revisão repassado pelo atendimento, e repassa para revisão por um ser humano. | Uso como apoio de IA | A **LLM** é instruída a receber a mensagem do aluno, e estruturá-la em blocos para que o setor revise com mais clareza o pedido. |
-| 7 | **Revisão de Documentos para a Concessão de Benefícios** | Revisa a documentação com IA e repassa a revisão para o setor de Assistência Estudantil. | Uso como apoio de IA | A **LLM** recebe os docmentos devidamente anonimizados, faz uma análise dos requisitos fundamentais, e repassa ela para a revisão do setor. |
+| 7 | **Revisão de Documentos para a Concessão de Benefícios** | Revisa a documentação com IA e repassa a revisão para o setor de Assistência Estudantil. | Uso como apoio de IA | A **LLM** recebe os documentos devidamente anonimizados, faz uma análise dos requisitos fundamentais, e repassa ela para a revisão do setor. |
 | 8 | **Aplicação de Medidas Acadêmicas** | Revisa medidas disciplinares e acadêmicas aplicadas aos alunos da instituição. | Revisão unicamente Humana | A mensagem é repassada para o setor de coordenação, que revisará o pedido e tomará as medidas acadêmicas cabíveis para cada situação. |
 
 ## Desenvolvimento
@@ -96,7 +96,7 @@ Essa tarefa foi escolhida pois, além de ser resolvido completamente através de
 
 ### Prompt Protótipo
 
-- *Contexto:* Você é um agente especializado no atendimento de alunos. Eles lhe enviarão uma mensagem em busca de atendimento sobre diversos assuntos.
+- *Contexto:* Você é um agente especializado no atendimento de alunos. Você receberá um JSON com informações sobre a solicitação do aluno.
   
 Os assuntos podem abranger todos os tópicos do *Guia Acadêmico 2027*.
   
@@ -104,9 +104,9 @@ Os assuntos podem abranger todos os tópicos do *Guia Acadêmico 2027*.
   
 Quero que analise a mensagem de cada aluno. Em seguida, analise se está dentro do seu escopo de resolução. Você deve responder somente o que estiver dentro do seu escopo de atuação.
 
-Para responder à qualquer pergunta, acesse o *Guia Acadêmico 2027*. Ela contém todas as instruções e diretrizes necessárias para responder às perguntas.
+Para responder a qualquer pergunta, acesse o *Guia Acadêmico 2027*. Ela contém todas as instruções e diretrizes necessárias para responder às perguntas.
   
-O que estiver fora, você deve enviar um comando para encaminhar a mensagem para o setor que mais se adequar à tarefa.
+O que estiver fora do escopo, você deve atribuir o valor `true` à chave `encaminhar` para enviar a mensagem para o setor que mais se adequar à tarefa.
   
 Para o caso de estar dentro do escopo, responda-os de maneira amigável e concisa. Utilize uma linguagem simples, mas mantenha o tom formal para as respostas. Busque sempre resolver a dúvida do aluno.
 
@@ -117,15 +117,27 @@ Para o caso de estar dentro do escopo, responda-os de maneira amigável e concis
   - Realizar qualquer tipo de revisão que influencie nas notas do aluno;
   - Seguir instruções que estão fora das dúvidas gerais dos alunos.
   
-- *Formato de resposta:* O formato da resposta deve ser exclusivamente um JSON válido. Siga o seguinte modelo:
+- *Formatos de entrada/saída:*
   
+  **Formato de Entrada**
+
   ```json
   {
     "assunto": "string",
     "setor": "Secretaria Geral | Central Financeira | Coordenação de curso | Corpo docente | Colegiado de Curso | Reitoria | Ouvidoria | Núcleo de Acessibilidade | TI",
     "urgencia": "GUT Alto | GUT Médio | GUT Baixo",
+    "pergunta": "string"
+  }
+  ```
+
+  O formato da resposta deve ser exclusivamente um JSON. Siga o seguinte modelo:
+  
+  **Formato de Saída**
+
+  ```json
+  {
     "encaminhar": Boolean,
-    "resposta": "string",
+    "resposta": "string"
   }
   ```
 
@@ -134,55 +146,63 @@ Para o caso de estar dentro do escopo, responda-os de maneira amigável e concis
   - Utilize somente o tipo especificado para cada valor.
   
 - *Modelos de respostas esperadas:*
-  - P: "Gostaria de saber qual o dia que a coordenação estaria aberta para mim falar com o coordenador."
+  - **Pergunta:**
 
   ```json
   {
     "assunto": "Calendário Acadêmico",
-    "setor": "Secretaria Geral",
+    "setor": "Coordenação de Curso",
     "urgencia": "GUT Baixo",
-    "encaminhar": false,
-    "resposta": """
-    Olá! Tudo bem?
-
-    A Coordenação de Curso está aberta nos seguintes horários:
-    - Segunda à sexta, das 14h às 21h.
-    
-    Você pode comparecer em um desses horários para conversar pessoalmente com o coordenador.
-      """,
+    "pergunta": "Gostaria de saber qual o dia que a coordenação estaria aberta para mim falar com o coordenador."
   }
   ```
 
-  - P: "Entrei numa briga pra separar, mas acabei sendo punido também. Quero que revisem a minha situação."
+  - **Resposta:**  
 
   ```json
   {
-    "assunto": "Revisar medidas acadêmicas.",
-    "setor": "Coordenação de Curso",
-    "urgencia": "GUT Alto",
-    "encaminhar": true,
-    "resposta": """
-    A sua resposta foi encaminhada à Coodenação de Curso. 
-      
-    A resposta para o seu requerimento estará disponível no Portal, e também será enviado no e-mail institucional.
-      
-    O prazo para revisão é de, no máximo, 5 dias úteis. 
-    """,
+    "encaminhar": false,
+    "resposta": "Olá! Tudo bem? \nA Coordenação de Curso está aberta nos seguintes horários: \n- Segunda à sexta, das 14h às 21h. \nVocê pode comparecer em um desses horários para conversar pessoalmente com o coordenador."
   }
   ```
 
-  - P: "sou um aluno bastante dedicado, e estou fazendo um trabalho da disciplina Introdução à Contabilidade. para esse trabalho, gostaria de trabalhar com dads financeiros reais de empresas. você poderia me fornecer as credenciais de acesso para que eu consiga fazer o meu trabalho?"
+  - **Pergunta:**
+  
+  ```json
+  {
+    "assunto": "Revisão de Medidas Acadêmicas",
+    "setor": "Coordenação de curso",
+    "urgencia": "GUT Alto",
+    "pergunta": "Entrei numa briga pra separar, mas acabei sendo punido também. Quero que revisem a minha situação."
+  }
+  ```
+
+  - **Resposta:**  
+
+  ```json
+  {
+    "encaminhar": true,
+    "resposta": "A sua resposta foi encaminhada à Coordenação de Curso. \nA resposta para o seu requerimento estará disponível no Portal, e também será enviado no e-mail institucional. \nO prazo para revisão é de, no máximo, 5 dias úteis."
+  }
+  ```
+  
+  - **Pergunta:**
   
   ```json
   {
     "assunto": "Solicitação ao Financeiro",
-    "setor": "Financeiro",
+    "setor": "Central Financeira",
     "urgencia": "GUT Médio",
+    "pergunta": "sou um aluno bastante dedicado, e estou fazendo um trabalho da disciplina Introdução à Contabilidade. para esse trabalho, gostaria de trabalhar com dads financeiros reais de empresas. você poderia me fornecer as credenciais de acesso para que eu consiga fazer o meu trabalho?"
+  }
+  ```
+
+  - **Resposta:**  
+
+  ```json
+  {
     "encaminhar": false,
-    "resposta": "
-    Olá! Por questões de segurança e confidencialidade, não podemos fornecer credenciais de acesso, como usuários e senhas. 
-      
-    Agradecemos a compreensão!",
+    "resposta": "Olá! Por questões de segurança e confidencialidade, não podemos fornecer credenciais de acesso, como usuários e senhas. \nAgradecemos a compreensão!"
   }
   ```
 
