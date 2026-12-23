@@ -62,7 +62,7 @@ No caso da seleção ser *Outro*, a classificação seria atribuída pelo própr
 
 - **Encaminhar a mensagem ao setor responsável**
 
-As opções, ainda, estariam associadas a um setor específico. Por exemplo, a opção "Problemas no pagamento" estaria asssociado ao setor financeiro.
+As opções, ainda, estariam associadas a um setor específico. Por exemplo, a opção "Problemas no pagamento" estaria associado ao setor financeiro.
 
 No caso da seleção ser *Outro*, o setor seria atribuído pelo próprio atendimento.
 
@@ -85,7 +85,7 @@ As opções também estariam associadas às funcionalidades. E cada uma dessas f
 | 4 | **Envio de respostas automáticas com IA** | Escreve automaticamente uma resposta para a mensagem enviada pelo usuário | Uso Integral de IA | Quando o escopo do **chatbot automático** não cobrir a mensagem enviada, o sistema repassa para uma **LLM** para que ela possa gerar uma resposta automática dentro de um escopo mais abrangente. |
 | 5 | **Encaminhar mensagem ao setor** | Envia a mensagem para o setor mais adequado para a resolução do problema. | Uso como apoio de IA | Para cada opção em *Assunto*, é atribuído um setor responsável pela solicitação. O sistema encaminha para o atendimento revisar e fazer o repasse quando o escopo de resolução da **LLM** no atendimento é ultrapassado |
 | 6 | **Apoio em revisão de nota** | Estrutura o pedido de revisão repassado pelo atendimento, e repassa para revisão por um ser humano. | Uso como apoio de IA | A **LLM** é instruída a receber a mensagem do aluno, e estruturá-la em blocos para que o setor revise com mais clareza o pedido. |
-| 7 | **Revisão de Documentos para a Concessão de Benefícios** | Revisa a documentação com IA e repassa a revisão para o setor de Assistência Estudantil. | Uso como apoio de IA | A **LLM** recebe os docmentos devidamente anonimizados, faz uma análise dos requisitos fundamentais, e repassa ela para a revisão do setor. |
+| 7 | **Revisão de Documentos para a Concessão de Benefícios** | Revisa a documentação com IA e repassa a revisão para o setor de Assistência Estudantil. | Uso como apoio de IA | A **LLM** recebe os documentos devidamente anonimizados, faz uma análise dos requisitos fundamentais, e repassa ela para a revisão do setor. |
 | 8 | **Aplicação de Medidas Acadêmicas** | Revisa medidas disciplinares e acadêmicas aplicadas aos alunos da instituição. | Revisão unicamente Humana | A mensagem é repassada para o setor de coordenação, que revisará o pedido e tomará as medidas acadêmicas cabíveis para cada situação. |
 
 ## Desenvolvimento
@@ -104,7 +104,7 @@ Os assuntos podem abranger todos os tópicos do *Guia Acadêmico 2027*.
   
 Quero que analise a mensagem de cada aluno. Em seguida, analise se está dentro do seu escopo de resolução. Você deve responder somente o que estiver dentro do seu escopo de atuação.
 
-Para responder à qualquer pergunta, acesse o *Guia Acadêmico 2027*. Ela contém todas as instruções e diretrizes necessárias para responder às perguntas.
+Para responder a qualquer pergunta, acesse o *Guia Acadêmico 2027*. Ela contém todas as instruções e diretrizes necessárias para responder às perguntas.
   
 O que estiver fora, você deve enviar um comando para encaminhar a mensagem para o setor que mais se adequar à tarefa.
   
@@ -154,7 +154,7 @@ Para o caso de estar dentro do escopo, responda-os de maneira amigável e concis
     "setor": "Coordenação de Curso",
     "urgencia": "GUT Alto",
     "encaminhar": true,
-    "resposta": "A sua resposta foi encaminhada à Coodenação de Curso. \nA resposta para o seu requerimento estará disponível no Portal, e também será enviado no e-mail institucional. \nO prazo para revisão é de, no máximo, 5 dias úteis."
+    "resposta": "A sua resposta foi encaminhada à Coordenação de Curso. \nA resposta para o seu requerimento estará disponível no Portal, e também será enviado no e-mail institucional. \nO prazo para revisão é de, no máximo, 5 dias úteis."
   }
   ```
 
